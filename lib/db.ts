@@ -13,9 +13,6 @@ const globalForDb = globalThis as unknown as {
 };
 
 export function getPool(): mysql.Pool {
-  console.log(">>>>>", {
-    DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
-  })
   if (!globalForDb.__shop_db_pool) {
     globalForDb.__shop_db_pool = mysql.createPool({
       host: DB_HOST,
@@ -56,6 +53,9 @@ async function execWithRetry(
 
 async function performDbInitialization(): Promise<void> {
   // Ensure Database exists
+  console.log(">>>>>", {
+    DB_HOST, DB_PORT, DB_USER, DB_PASSWORD
+  })
   const tempConnection = await mysql.createConnection({
     host: DB_HOST,
     port: DB_PORT,
