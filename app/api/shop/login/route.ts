@@ -79,7 +79,7 @@ export async function POST(request: Request) {
 
     return response;
   } catch (error) {
-    console.error('Error during shop login:', error);
+    console.error('Error during shop login::', error);
     return NextResponse.json(
       { error: 'An unexpected authentication error occurred' },
       { status: 500 }
